@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Blog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        header {
+            background-color: #0366d6;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .new-post-section, .post {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .post h2 {
+            margin-top: 0;
+            color: #0366d6;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Blog</h1>
+        <p>A simple space to share my thoughts.</p>
+    </header>
+
+    <main>
+        <section class="new-post-section">
+            <h2>Create a New Post</h2>
+            <input type="text" id="post-title" placeholder="Post Title" required>
+            <textarea id="post-content" rows="4" placeholder="Write your post here..." required></textarea>
+            <button onclick="addPost()">Publish Post</button>
+        </section>
+
+        <section id="blog-posts">
+            <article class="post">
+                <h2>First Example Post</h2>
+                <p>This is how a blog post will look on your website!</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Simple Blog</p>
+    </footer>
+
+    <script>
+        function addPost() {
+            const titleInput = document.getElementById('post-title').value;
+            const contentInput = document.getElementById('post-content').value;
+
+            if (titleInput === "" || contentInput === "") {
+                alert("Please fill in both the title and content!");
+                return;
+            }
+
+            const postArticle = document.createElement('article');
+            postArticle.classList.add('post');
+
+            const postTitle = document.createElement('h2');
+            postTitle.textContent = titleInput;
+
+            const postContent = document.createElement('p');
+            postContent.textContent = contentInput;
+
+            postArticle.appendChild(postTitle);
+            postArticle.appendChild(postContent);
+
+            const blogPostsSection = document.getElementById('blog-posts');
+            blogPostsSection.insertBefore(postArticle, blogPostsSection.firstChild);
+
+            document.getElementById('post-title').value = '';
+            document.getElementById('post-content').value = '';
+        }
+    </script>
+</body>
+</html>
